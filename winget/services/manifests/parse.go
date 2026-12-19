@@ -57,6 +57,7 @@ func FlattenInstallers(manifest *InstallerManifest) []models.EffectiveInstaller 
 
 	for _, raw := range manifest.Installers {
 		eff := models.EffectiveInstaller{
+			InstallerLocale:            coalesceStr(raw.InstallerLocale, manifest.InstallerLocale),
 			Architecture:               raw.Architecture,
 			InstallerURL:               raw.InstallerURL,
 			InstallerSha256:            raw.InstallerSha256,
