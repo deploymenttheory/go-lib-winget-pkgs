@@ -31,8 +31,10 @@ jobs:
         uses: super-linter/super-linter@4ce20838b8ab83717e78138c5b3a1407148e0918 # v8.7.0
         env:
           DEFAULT_BRANCH: origin/main
-          VALIDATE_ALL_CODEBASE: false # tells the linter to only check files that have been modified in the current pull request
-          VALIDATE_GO: true
+          # Resolve packages from go.mod even when a PR spans multiple directories.
+          VALIDATE_ALL_CODEBASE: true
+          VALIDATE_GO_MODULES: true
+          LINTER_RULES_PATH: .
           VALIDATE_GOFMT: true
           VALIDATE_GOCYCLO: true
           VALIDATE_GOVET: true
