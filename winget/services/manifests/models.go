@@ -73,6 +73,7 @@ type InstallerManifest struct {
 //
 //nolint:tagliatelle
 type RawInstaller struct {
+	InstallerLocale            string                        `yaml:"InstallerLocale,omitempty"`
 	Architecture               string                        `yaml:"Architecture"`
 	InstallerURL               string                        `yaml:"InstallerUrl"`
 	InstallerSha256            string                        `yaml:"InstallerSha256"`

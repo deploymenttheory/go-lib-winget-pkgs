@@ -19,6 +19,7 @@ type InstallerSwitches struct {
 // result of merging the InstallerManifest root defaults with the per-installer
 // overrides. Consumers never see raw unresolved data.
 type EffectiveInstaller struct {
+	InstallerLocale            string
 	Architecture               string
 	InstallerURL               string
 	InstallerSha256            string
